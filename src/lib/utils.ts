@@ -1,7 +1,6 @@
-import type { Response } from '@sveltejs/kit';
 import { json } from '@sveltejs/kit';
 import { ed25519 } from '@noble/curves/ed25519';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import axios from 'axios';
 import crypto from 'crypto';
 import short from 'short-uuid';

@@ -1,22 +1,26 @@
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import mkcert from 'vite-plugin-mkcert';
-import topLevelAwait from 'vite-plugin-top-level-await';
+import autoConfig from './svelte.config.auto.js';
+import staticConfig from './svelte.config.static.js';
+import vercelConfig from './svelte.config.vercel.js';
+
+const adapter = process.env.ADAPTER ?? 'static';
+const kitConfig =
+	adapter === 'vercel' ? vercelConfig : adapter === 'auto' ? autoConfig : staticConfig;
 
 export default defineConfig({
 	plugins: [
 		mkcert(),
-		sveltekit(),
-		topLevelAwait({
-      // The export name of top-level await promise for each chunk module
-			promiseExportName: '__tla',
-      // The function to generate import names of top-level await promise in each chunk module
-			promiseImportName: i => `__tla_${i}`,
-		}),
+		sveltekit({
+			preprocess: vitePreprocess(),
+			...kitConfig
+		})
 	],
 	server: {
 		fs: {
-			allow: ['..'],
-		},
-  },
+			allow: ['..']
+		}
+	}
 });
