@@ -1,21 +1,10 @@
 import short from 'short-uuid';
-import type {
-	PageLoad,
-	PageServerLoad,
-	LayoutData,
-	LayoutServerData,
-	LayoutLoad,
-	LayoutServerLoad,
-	LoadEvent,
-	ServerLoadEvent,
-	RequestHandler,
-	Response
-} from '@sveltejs/kit';
+import type { Load, LoadEvent, ServerLoad, ServerLoadEvent } from '@sveltejs/kit';
 
 export type Event = LoadEvent | ServerLoadEvent;
-export type Layout = LayoutLoad | LayoutServerLoad;
-export type Data = LayoutData | LayoutServerData;
-export type Page = PageLoad | PageServerLoad;
+export type Layout = Load | ServerLoad;
+export type Data = Record<string, unknown>;
+export type Page = Load | ServerLoad;
 
 export type ID = number | string;
 export type ISODate = Date | string;

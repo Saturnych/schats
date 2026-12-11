@@ -1,12 +1,11 @@
-import type { HandleClientError } from '@sveltejs/kit';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
 import { uuid } from '$lib/utils';
 
-export const handleError: HandleClientError = async ({ event, error, status, message }): Error => {
+export const handleError: HandleClientError = ({ error }) => {
 	const errorId = uuid();
+	const message = error instanceof Error ? error.message : String(error ?? 'Internal Error');
+	console.error(errorId, error);
 	return {
-		error,
-		status,
-		message,
-		errorId
+		message: `${message} (${errorId})`
 	};
 };

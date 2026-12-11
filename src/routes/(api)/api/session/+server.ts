@@ -1,4 +1,4 @@
-import type { RequestHandler, Response } from '@sveltejs/kit';
+import type { RequestHandler } from '@sveltejs/kit';
 import type { Session } from '$lib/types';
 import { returnJson, parseJson, checkWebAppHash } from '$lib/utils';
 import ENV from '$lib/vars/server';
